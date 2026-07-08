@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ConcertVault — Live Music Booking</title>
+  <meta name="description" content="Book tickets to the world's most electrifying concerts. VIP, Premium and General tickets available.">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎵</text></svg>">
+</head>
+<body>
+
+<!-- ════════ NAVBAR ════════ -->
+<nav class="navbar">
+  <div class="nav-logo" onclick="go('home')" style="cursor:pointer">Concert<span>Vault</span></div>
+  <div class="nav-links">
+    <a data-page="home" onclick="go('home')">Home</a>
+    <a data-page="concerts" onclick="go('concerts')">Concerts</a>
+    <a data-page="dashboard" onclick="go('dashboard')">My Tickets</a>
+  </div>
+  <div class="nav-auth" id="nav-auth"></div>
+</nav>
+
+<!-- ════════ HOME PAGE ════════ -->
+<div id="page-home" class="page">
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-content">
+      <div class="hero-left">
+        <div class="hero-badge">Live Music · Premium Experiences</div>
+        <h1 class="hero-title">
+          Feel Every<br><em>Beat Live</em>
+        </h1>
+        <p class="hero-desc">
+          Discover and book the finest concerts around the world. From intimate jazz evenings to massive arena spectacles — your next unforgettable night starts here.
+        </p>
+        <div class="hero-cta">
+          <button class="btn btn-gold btn-lg" onclick="go('concerts')">Explore Concerts</button>
+          <button class="btn btn-outline btn-lg" onclick="go('auth')">Get Started Free</button>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <span class="stat-number">500+</span>
+            <span class="stat-label">Concerts</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">50K+</span>
+            <span class="stat-label">Happy Fans</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">120+</span>
+            <span class="stat-label">Artists</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-right">
+        <div class="hero-cards" id="hero-cards">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Concerts -->
+  <div class="section">
+    <div class="section-header">
+      <h2 class="section-title">
+        <small>Hand Picked</small>
+        Featured Shows
+      </h2>
+      <button class="btn btn-outline" onclick="go('concerts')">View All</button>
+    </div>
+    <div id="featured-concerts">
+      <div class="loader"><div class="spinner"></div></div>
+    </div>
+  </div>
+
+  <!-- Why us -->
+  <div style="background:var(--bg2); border-top:1px solid var(--border); border-bottom:1px solid var(--border)">
+    <div class="section" style="padding:4rem 2rem">
+      <div class="section-header" style="margin-bottom:3rem">
+        <h2 class="section-title"><small>Why ConcertVault</small>The Ultimate Ticket Experience</h2>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:2rem">
+        <div class="card-container" style="margin:0">
+          <div style="font-size:2rem;margin-bottom:1rem">🎫</div>
+          <h3 style="margin-bottom:0.5rem">Instant Confirmation</h3>
+          <p style="color:var(--text3);font-size:0.9rem">Book your tickets and receive instant confirmation with a unique booking reference.</p>
+        </div>
+        <div class="card-container" style="margin:0">
+          <div style="font-size:2rem;margin-bottom:1rem">💎</div>
+          <h3 style="margin-bottom:0.5rem">VIP Experiences</h3>
+          <p style="color:var(--text3);font-size:0.9rem">Access exclusive VIP packages with premium seating and backstage experiences.</p>
+        </div>
+        <div class="card-container" style="margin:0">
+          <div style="font-size:2rem;margin-bottom:1rem">🔒</div>
+          <h3 style="margin-bottom:0.5rem">Secure Booking</h3>
+          <p style="color:var(--text3);font-size:0.9rem">Your payment and personal data are always protected with industry-grade encryption.</p>
+        </div>
+        <div class="card-container" style="margin:0">
+          <div style="font-size:2rem;margin-bottom:1rem">↩️</div>
+          <h3 style="margin-bottom:0.5rem">Easy Cancellation</h3>
+          <p style="color:var(--text3);font-size:0.9rem">Plans change. Cancel your booking anytime and get a full refund — no questions asked.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer style="border-top:1px solid var(--border);padding:2rem;text-align:center;color:var(--text3);font-size:0.8rem">
+    <p>© 2025 ConcertVault · Built with ♪ for music lovers</p>
+  </footer>
+</div>
+
+<!-- ════════ CONCERTS PAGE ════════ -->
+<div id="page-concerts" class="page">
+  <div class="section">
+    <div class="section-header">
+      <h2 class="section-title"><small>All Events</small>Browse Concerts</h2>
+    </div>
+
+    <!-- Filters -->
+    <div class="filters-bar">
+      <div class="filter-search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input id="search-input" type="text" placeholder="Search concerts or artists…">
+      </div>
+      <select class="filter-select" id="genre-filter" onchange="loadConcerts(1)">
+        <option value="">All Genres</option>
+        <option>Rock</option><option>Pop</option><option>Jazz</option>
+        <option>Classical</option><option>Electronic</option><option>Hip-Hop</option>
+        <option>R&B</option><option>Country</option><option>Metal</option><option>Folk</option>
+      </select>
+      <select class="filter-select" id="city-filter" onchange="loadConcerts(1)">
+        <option value="">All Cities</option>
+        <option>New York</option><option>Los Angeles</option><option>Chicago</option>
+        <option>Brooklyn</option><option>Miami</option><option>Austin</option>
+      </select>
+      <button class="btn btn-ghost btn-sm" onclick="clearFilters()">Clear</button>
+    </div>
+
+    <div id="concerts-list">
+      <div class="loader"><div class="spinner"></div></div>
+    </div>
+    <div id="pagination"></div>
+  </div>
+</div>
+
+<!-- ════════ AUTH PAGE ════════ -->
+<div id="page-auth" class="page">
+  <div class="auth-page">
+    <div class="auth-card">
+      <div class="auth-logo">
+        <h1>ConcertVault</h1>
+        <p>Your gateway to live music</p>
+      </div>
+
+      <div class="auth-tabs">
+        <div class="auth-tab active" data-tab="login" onclick="switchAuthTab('login')">Sign In</div>
+        <div class="auth-tab" data-tab="register" onclick="switchAuthTab('register')">Create Account</div>
+      </div>
+
+      <!-- Login Form -->
+      <div id="login-form">
+        <div id="login-error" class="form-error"></div>
+        <form onsubmit="submitLogin(event)">
+          <div class="form-group">
+            <label class="form-label">Email Address</label>
+            <input id="login-email" class="form-input" type="email" placeholder="you@example.com" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Password</label>
+            <input id="login-password" class="form-input" type="password" placeholder="••••••••" required>
+          </div>
+          <button id="login-btn" class="btn btn-gold" style="width:100%;margin-top:0.5rem" type="submit">Sign In</button>
+        </form>
+        <p style="text-align:center;margin-top:1.25rem;font-size:0.8rem;color:var(--text3)">
+          Demo: <strong style="color:var(--text2)">user@example.com</strong> / <strong style="color:var(--text2)">user123</strong>
+        </p>
+        <p style="text-align:center;margin-top:0.5rem;font-size:0.8rem;color:var(--text3)">
+          Admin: <strong style="color:var(--text2)">admin@concertbooking.com</strong> / <strong style="color:var(--text2)">admin123</strong>
+        </p>
+      </div>
+
+      <!-- Register Form -->
+      <div id="register-form" style="display:none">
+        <div id="reg-error" class="form-error"></div>
+        <form onsubmit="submitRegister(event)">
+          <div class="form-group">
+            <label class="form-label">Full Name *</label>
+            <input id="reg-name" class="form-input" type="text" placeholder="John Doe" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email Address *</label>
+            <input id="reg-email" class="form-input" type="email" placeholder="you@example.com" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Phone (optional)</label>
+            <input id="reg-phone" class="form-input" type="tel" placeholder="+1 234 567 8900">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Password * (min 6 chars)</label>
+            <input id="reg-password" class="form-input" type="password" placeholder="••••••••" required>
+          </div>
+          <button id="register-btn" class="btn btn-gold" style="width:100%;margin-top:0.5rem" type="submit">Create Account</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════ DASHBOARD PAGE ════════ -->
+<div id="page-dashboard" class="page">
+  <div class="dashboard-header">
+    <div>
+      <h2><span id="dash-name">User</span>'s Tickets</h2>
+      <p style="color:var(--text3);margin-top:0.3rem" id="dash-email"></p>
+    </div>
+    <button class="btn btn-gold" onclick="go('concerts')">+ Book More</button>
+  </div>
+  <div class="dashboard-body">
+    <div id="my-bookings">
+      <div class="loader"><div class="spinner"></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════ ADMIN PAGE ════════ -->
+<div id="page-admin" class="page">
+  <div class="section">
+    <div class="section-header">
+      <h2 class="section-title"><small>Control Panel</small>Admin Dashboard</h2>
+    </div>
+
+    <!-- Stats -->
+    <div class="admin-stats">
+      <div class="stat-card">
+        <div class="stat-card-label">Total Users</div>
+        <div class="stat-card-value" id="stat-users">—</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card-label">Total Concerts</div>
+        <div class="stat-card-value" id="stat-concerts">—</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card-label">Total Bookings</div>
+        <div class="stat-card-value" id="stat-bookings">—</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card-label">Total Revenue</div>
+        <div class="stat-card-value" id="stat-revenue">—</div>
+      </div>
+    </div>
+
+    <!-- Add Concert -->
+    <div class="card-container">
+      <div class="admin-section-title">Add New Concert</div>
+      <form onsubmit="submitAddConcert(event)">
+        <div class="admin-form-grid">
+          <div class="form-group">
+            <label class="form-label">Concert Title *</label>
+            <input name="title" class="form-input" required placeholder="Rock the Night">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Artist *</label>
+            <input name="artist" class="form-input" required placeholder="Artist Name">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Genre *</label>
+            <select name="genre" class="form-input filter-select" required style="width:100%">
+              <option value="">Select Genre</option>
+              <option>Rock</option><option>Pop</option><option>Jazz</option>
+              <option>Classical</option><option>Electronic</option><option>Hip-Hop</option>
+              <option>R&B</option><option>Country</option><option>Metal</option><option>Folk</option><option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Date *</label>
+            <input name="date" type="date" class="form-input" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Time *</label>
+            <input name="time" class="form-input" required placeholder="8:00 PM">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Image URL</label>
+            <input name="image" class="form-input" placeholder="https://…">
+          </div>
+          <div class="form-group" style="grid-column:1/-1">
+            <label class="form-label">Description *</label>
+            <textarea name="description" class="form-input" rows="3" required placeholder="Concert description…" style="resize:vertical"></textarea>
+          </div>
+          <!-- Venue -->
+          <div class="form-group">
+            <label class="form-label">Venue Name *</label>
+            <input name="venueName" class="form-input" required placeholder="Madison Square Garden">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Venue City *</label>
+            <input name="venueCity" class="form-input" required placeholder="New York">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Venue Address *</label>
+            <input name="venueAddress" class="form-input" required placeholder="4 Pennsylvania Plaza">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Capacity *</label>
+            <input name="capacity" type="number" class="form-input" required placeholder="20000">
+          </div>
+          <!-- Tickets -->
+          <div class="form-group">
+            <label class="form-label">VIP Price ($) *</label>
+            <input name="vipPrice" type="number" class="form-input" required placeholder="250">
+          </div>
+          <div class="form-group">
+            <label class="form-label">VIP Total Tickets *</label>
+            <input name="vipTotal" type="number" class="form-input" required placeholder="500">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Premium Price ($) *</label>
+            <input name="premiumPrice" type="number" class="form-input" required placeholder="120">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Premium Total Tickets *</label>
+            <input name="premiumTotal" type="number" class="form-input" required placeholder="2000">
+          </div>
+          <div class="form-group">
+            <label class="form-label">General Price ($) *</label>
+            <input name="generalPrice" type="number" class="form-input" required placeholder="60">
+          </div>
+          <div class="form-group">
+            <label class="form-label">General Total Tickets *</label>
+            <input name="generalTotal" type="number" class="form-input" required placeholder="10000">
+          </div>
+          <div class="form-group" style="display:flex;align-items:center;gap:0.75rem">
+            <input name="featured" type="checkbox" id="featured-check" style="width:18px;height:18px;accent-color:var(--gold)">
+            <label for="featured-check" class="form-label" style="margin:0">Mark as Featured</label>
+          </div>
+        </div>
+        <button id="add-concert-btn" class="btn btn-gold" type="submit" style="margin-top:1rem">Create Concert</button>
+      </form>
+    </div>
+
+    <!-- Concerts Table -->
+    <div class="card-container">
+      <div class="admin-section-title">All Concerts</div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Title</th><th>Artist</th><th>Date</th><th>City</th><th>Genre</th><th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="admin-concerts-tbody">
+            <tr><td colspan="6" style="text-align:center;color:var(--text3);padding:2rem">Loading…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Bookings Table -->
+    <div class="card-container">
+      <div class="admin-section-title">Recent Bookings</div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Ref</th><th>User</th><th>Concert</th><th>Ticket</th><th>Amount</th><th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="admin-bookings-tbody">
+            <tr><td colspan="6" style="text-align:center;color:var(--text3);padding:2rem">Loading…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════ CONCERT MODAL ════════ -->
+<div id="concert-modal" class="modal-overlay">
+  <div class="modal">
+    <div id="modal-content"></div>
+  </div>
+</div>
+
+<!-- ════════ TOAST ════════ -->
+<div class="toast-container" id="toast-container"></div>
+
+<!-- ════════ SCRIPTS ════════ -->
+<script src="/js/app.js"></script>
+<script src="/js/concerts.js"></script>
+<script src="/js/auth.js"></script>
+<script src="/js/dashboard.js"></script>
+<script>
+  // Setup filters after DOM ready
+  document.addEventListener('DOMContentLoaded', () => {
+    setupConcertsFilters();
+  });
+
+  function clearFilters() {
+    document.getElementById('search-input').value = '';
+    document.getElementById('genre-filter').value = '';
+    document.getElementById('city-filter').value = '';
+    loadConcerts(1);
+  }
+</script>
+</body>
+</html>
